@@ -64,11 +64,21 @@ sudo pacman -S nodejs npm
 > **Note:** Avoid installing Node.js through `apt` or `yum` directly without the NodeSource script — the default repositories often ship an outdated version that may not work with mcp-remote.
 
 ### 2. Install mcp-remote
-
+ 
 Open a terminal and run:
 ```bash
-npm install -g mcp-remote
+npm install -g mcp-remote@0.15.1
 ```
+ 
+> **Important — use version 0.15.1.** Version 0.16.0 and later introduced an OAuth login flow that the dbCAN server does not support, causing the connection to fail. Versions 0.15.1 and earlier connect directly without OAuth. **0.15.1 is the recommended version.**
+ 
+To verify the correct version is installed:
+```bash
+mcp-remote --version
+# Should print: 0.15.1
+```
+ 
+If you already have a different version installed, run the command above to install 0.15.1 — it will replace the existing installation.
 
 ### 3. Connect Claude Desktop to the dbCAN Agent
 
