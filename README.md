@@ -113,7 +113,7 @@ Before asking Claude to run anything, upload your file at:
 2. The confirmation page shows the exact filename stored on the server
 3. Use that filename exactly when you talk to Claude
 
-**Accepted formats:** `.faa` `.fasta` `.fa` `.fna` `.gff` `.gff3` — up to **500 MB**
+**Accepted formats:** `.faa` `.fasta` `.fa` `.fna` `.gff` `.gff3` — up to **20 MB**
 
 ---
 
