@@ -8,7 +8,9 @@
 
 The dbCAN Agent lets you run professional CAZyme annotation analyses by describing what you want in plain English — no command-line tools, no scripts, no technical setup beyond a one-time configuration of Claude Desktop.
 
-You upload your file, tell Claude what to do, and it handles everything else: submitting the job, waiting for it to finish, and presenting your results in a readable summary.
+You upload your file through a private link Claude gives you, tell Claude what to do, and it handles everything else: submitting the job, waiting for it to finish, and presenting your results in a readable summary.
+
+Your files, jobs, and results are private to you. Nobody else using the agent can see them.
 
 ---
 
@@ -99,19 +101,28 @@ Add the following (if the file already has other entries, add just the `"dbcan"`
 
 ### 4. Restart Claude Desktop
 
-Fully quit and relaunch Claude Desktop. You're ready.
+Fully quit and relaunch Claude Desktop.
+
+The first time Claude connects, a browser tab may open and close on its own — that's the agent registering your computer. No account, password, or API key is needed. You're ready.
 
 ---
 
-## Step 1 — Upload Your File
+## Step 1 — Ask Claude for an Upload Link
 
-Before asking Claude to run anything, upload your file at:
+Files are uploaded through a **private link that Claude generates for you**. Start a conversation and say:
 
-**[https://pro.unl.edu/dbcan-agent/upload-form](https://pro.unl.edu/dbcan-agent/upload-form)**
+```
+Give me an upload link
+```
+```
+I want to upload a file
+```
 
-1. Click **Choose File**, select your FASTA or GFF3 file, and click **Upload**
-2. The confirmation page shows the exact filename stored on the server
-3. Use that filename exactly when you talk to Claude
+Claude replies with a URL. Open it in your browser, choose your FASTA or GFF3 file, and click **Upload**. The confirmation page shows the exact filename stored on the server — use that name when you talk to Claude.
+
+- The link is valid for **30 minutes** and works for multiple uploads (e.g. a FASTA and its GFF3). If it expires, just ask Claude for a new one.
+- Files uploaded through your link are visible only to you.
+- Opening `https://pro.unl.edu/dbcan-agent/upload-form` directly, without a link from Claude, will not work.
 
 **Accepted formats:** `.faa` `.fasta` `.fa` `.fna` `.gff` `.gff3` — up to **20 MB**
 
@@ -119,7 +130,7 @@ Before asking Claude to run anything, upload your file at:
 
 ## Step 2 — Tell Claude What to Do
 
-Open Claude Desktop and describe your goal in plain language. Two workflows are available.
+Describe your goal in plain language. Two workflows are available.
 
 ---
 
@@ -154,7 +165,7 @@ Claude will submit the job and check back automatically every 30 seconds. Jobs t
 
 ### Workflow B — CAZyme Gene Clusters & Substrate Prediction
 
-**What you need:** a protein FASTA file **and** a GFF3 annotation file
+**What you need:** a protein FASTA file **and** a GFF3 annotation file (upload both through the same link)
 
 **What you get:** everything in Workflow A, plus:
 - CAZyme Gene Clusters (CGCs) identified in the genome
@@ -185,12 +196,14 @@ Full substrate prediction for bacteroides_uniformis.faa using bacteroides_unifor
 
 | What you want | Say this to Claude |
 |---|---|
+| Upload a file | `"Give me an upload link"` |
+| See your uploaded files | `"List my uploaded files"` |
 | Annotate a protein file | `"Annotate myfile.faa"` |
 | See CAZy class breakdown | `"Annotate myfile.faa and show a breakdown by CAZy class"` |
 | Full substrate prediction | `"Annotate myfile.faa with GFF myfile.gff3 and predict substrates"` |
 | Find pectin-degrading clusters | `"Which gene clusters in myfile are predicted to degrade pectin?"` |
 | Annotate a genome DNA file | `"Annotate genome.fna, mode is prok"` |
-| See files already on the server | `"List my uploaded files"` |
+| See your jobs | `"List my jobs"` |
 | Check a job in progress | `"What's the status of my annotation job?"` |
 | Get results after a job finishes | `"What were the results of the myfile.faa annotation?"` |
 | Count a specific enzyme class | `"How many GH enzymes were found in myfile.faa?"` |
@@ -216,6 +229,18 @@ List my uploaded files
 ```
 
 **Use the exact filename** — When the upload confirmation page shows `bacteroides_uniformis_proteins.faa`, use that full name when talking to Claude, not a shortened version.
+
+**Expired upload link** — If the upload page says the link has expired, ask Claude for a new one. Files you already uploaded are not affected.
+
+**Rate limit** — Each user can submit 10 jobs per hour. If you hit the limit, Claude tells you when the quota resets and resubmits automatically.
+
+---
+
+## Privacy
+
+- Your uploaded files and jobs are tied to your Claude Desktop installation and are not visible to other users.
+- Results are summarized in the chat; raw output files stay on the compute server and are not exposed.
+- Uploaded files and results may be cleaned up periodically. Keep your own copies.
 
 ---
 
